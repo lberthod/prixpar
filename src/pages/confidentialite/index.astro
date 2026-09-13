@@ -11,14 +11,52 @@ import Base from '../../layouts/Base.astro';
 	<h1>Confidentialité</h1>
 
 	<p>
-		prixpar.fr est un site statique qui ne collecte aucune donnée personnelle de ses visiteurs :
-		pas de compte, pas de formulaire, pas de cookie de suivi. Les seules données traitées sont les
-		relevés de prix publics des sites du réseau, utilisés pour calculer les indices mensuels.
+		prixpar.fr est un site statique qui ne collecte aucune donnée personnelle de ses visiteurs par
+		lui-même : pas de compte, pas de formulaire. Les seules données traitées sont les relevés de
+		prix publics des sites du réseau, utilisés pour calculer les indices mensuels.
 	</p>
 
-	<h2>Mesure d'audience</h2>
+	<h2>Mesure d'audience (Google Analytics 4)</h2>
 	<p>
-		Le site peut utiliser un outil de mesure d'audience respectueux de la vie privée, sans dépôt
-		de cookie nécessitant un consentement préalable. Cette page sera mise à jour si cela change.
+		prixpar.fr utilise Google Analytics 4 (Google Ireland Ltd) pour mesurer son audience : pages
+		consultées, provenance des visites, type d'appareil. Cet outil dépose des cookies (<code>_ga</code>,
+		<code>_ga_*</code>, durée maximale 13 mois) <strong>uniquement si vous l'acceptez</strong> via le
+		bandeau affiché lors de votre première visite. Tant que vous n'avez pas fait de choix, ou si vous
+		refusez, aucun script Google n'est chargé et aucun cookie de mesure d'audience n'est déposé.
+		L'adresse IP est anonymisée. Vous pouvez modifier votre choix à tout moment via le lien « Gérer
+		les cookies » en bas de page.
 	</p>
+
+	<h2>Vos droits</h2>
+	<p>
+		Conformément au RGPD et à la loi suisse sur la protection des données (nLPD), vous disposez d'un
+		droit d'accès, de rectification et de suppression de vos données. Contact : voir la page
+		<a href="/a-propos/">à propos</a>.
+	</p>
+
+	<h2>Cookies utilisés</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>Cookie</th>
+				<th>Finalité</th>
+				<th>Durée</th>
+				<th>Consentement</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><code>pp-consent</code></td>
+				<td>Mémorise votre choix sur le bandeau cookies (stockage local, pas de traceur)</td>
+				<td>13 mois</td>
+				<td>Exempté (nécessaire)</td>
+			</tr>
+			<tr>
+				<td><code>_ga</code>, <code>_ga_*</code></td>
+				<td>Mesure d'audience Google Analytics 4</td>
+				<td>13 mois max.</td>
+				<td>Requis</td>
+			</tr>
+		</tbody>
+	</table>
 </Base>

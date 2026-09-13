@@ -1,0 +1,153 @@
+---
+// Bandeau de consentement cookies (CNIL) : Google Analytics 4 n'est chargé qu'après acceptation explicite.
+// Consent Mode v2 : tout est refusé par défaut, le script gtag.js n'est injecté qu'après clic « Accepter ».
+const GA_ID = 'G-B7S9HE4D59';
+---
+
+<div
+	id="cookie-banner"
+	role="dialog"
+	aria-live="polite"
+	aria-label="Gestion des cookies"
+	class="cookie-banner"
+	hidden
+>
+	<div class="wrap cookie-banner-inner">
+		<p>
+			<strong>Cookies de mesure d'audience.</strong>
+			prixpar.fr utilise Google Analytics pour compter ses visites. Ces cookies ne sont déposés
+			qu'avec votre accord ; sans choix de votre part, aucun script Google n'est chargé.
+			<a href="/confidentialite/">En savoir plus</a>
+		</p>
+		<div class="cookie-banner-actions">
+			<button type="button" data-consent="denied">Refuser</button>
+			<button type="button" data-consent="granted" class="primary">Accepter</button>
+		</div>
+	</div>
+</div>
+
+<script is:inline define:vars={{ GA_ID }}>
+	(function () {
+		var KEY = 'pp-consent';
+		var banner = document.getElementById('cookie-banner');
+		var loaded = false;
+
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { dataLayer.push(arguments); }
+		window.gtag = window.gtag || gtag;
+
+		gtag('consent', 'default', {
+			ad_storage: 'denied',
+			ad_user_data: 'denied',
+			ad_personalization: 'denied',
+			analytics_storage: 'denied',
+			wait_for_update: 500
+		});
+
+		function loadGA() {
+			if (loaded) return;
+			loaded = true;
+			var s = document.createElement('script');
+			s.async = true;
+			s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+			document.head.appendChild(s);
+			gtag('js', new Date());
+			gtag('config', GA_ID, { anonymize_ip: true });
+		}
+
+		function apply(choice) {
+			gtag('consent', 'update', { analytics_storage: choice });
+			if (choice === 'granted') loadGA();
+		}
+
+		function read() {
+			try { return localStorage.getItem(KEY); } catch (e) { return null; }
+		}
+		function save(choice) {
+			try { localStorage.setItem(KEY, JSON.stringify({ choice: choice, date: new Date().toISOString() })); } catch (e) {}
+		}
+
+		function show() { banner.hidden = false; }
+		function hide() { banner.hidden = true; }
+
+		banner.querySelectorAll('[data-consent]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var choice = btn.getAttribute('data-consent');
+				save(choice);
+				apply(choice);
+				hide();
+			});
+		});
+
+		document.querySelectorAll('[data-open-cookie-banner]').forEach(function (el) {
+			el.addEventListener('click', function (ev) { ev.preventDefault(); show(); });
+		});
+
+		var stored = read();
+		var choice = null;
+		if (stored) {
+			try { choice = JSON.parse(stored).choice; } catch (e) { choice = null; }
+			try {
+				var d = new Date(JSON.parse(stored).date);
+				if (isNaN(d) || Date.now() - d.getTime() > 13 * 30 * 24 * 3600 * 1000) choice = null;
+			} catch (e) { choice = null; }
+		}
+
+		if (choice === 'granted' || choice === 'denied') {
+			apply(choice);
+		} else {
+			show();
+		}
+	})();
+</script>
+
+<style>
+	.cookie-banner {
+		position: fixed;
+		inset-inline: 0;
+		bottom: 0;
+		z-index: 50;
+		border-top: 1px solid var(--line);
+		background: var(--paper);
+		box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.12);
+		padding: 1rem 1.5rem;
+	}
+	.cookie-banner-inner {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		align-items: flex-start;
+	}
+	.cookie-banner-inner p {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.5;
+	}
+	.cookie-banner-actions {
+		display: flex;
+		gap: 0.6rem;
+		flex-shrink: 0;
+	}
+	.cookie-banner-actions button {
+		font: inherit;
+		font-size: 0.9rem;
+		font-weight: 600;
+		padding: 0.5rem 1.1rem;
+		border-radius: 6px;
+		border: 1px solid var(--accent);
+		background: var(--paper);
+		color: var(--accent);
+		cursor: pointer;
+	}
+	.cookie-banner-actions button.primary {
+		background: var(--accent);
+		color: var(--paper);
+	}
+	@media (min-width: 640px) {
+		.cookie-banner-inner {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+		}
+	}
+</style>

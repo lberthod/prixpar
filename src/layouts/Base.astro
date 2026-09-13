@@ -1,5 +1,6 @@
 ---
 import { network } from '../data/network';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Crumb {
 	label: string;
@@ -217,9 +218,11 @@ const organizationSchema = {
 				</p>
 				<p>
 					<a href="/mentions-legales/">Mentions légales</a> ·{' '}
-					<a href="/confidentialite/">Confidentialité</a>
+					<a href="/confidentialite/">Confidentialité</a> ·{' '}
+					<a href="#" data-open-cookie-banner>Gérer les cookies</a>
 				</p>
 			</div>
 		</footer>
+		<CookieBanner />
 	</body>
 </html>
