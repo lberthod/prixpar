@@ -1,6 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { network } from '../../data/network';
+import { readIndiceSeries, moisLabel } from '../../lib/indices';
+
+const rows = network.map((site) => {
+	const series = readIndiceSeries(site.id);
+	const latest = series.length > 0 ? series[series.length - 1] : null;
+	return { site, latest };
+});
+
+const aucuneDonnee = rows.every((r) => r.latest === null);
+
+function fmtVariation(v: number | null): string {
+	if (v === null) return '—';
+	const signe = v > 0 ? '+' : '';
+	return `${signe}${v.toFixed(1).replace('.', ',')} %`;
+}
 ---
 
 <Base
@@ -10,21 +25,53 @@ import { network } from '../../data/network';
 	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Indices', href: '/indices/' }]}
 >
 	<h1>Indices</h1>
-	<p class="lede">
-		Le premier rapport mensuel sera publié début novembre 2026, une fois deux mois de données
-		accumulées pour raconter une première variation. En attendant, chaque catégorie a sa page de
-		suivi.
-	</p>
+	{
+		aucuneDonnee ? (
+			<p class="lede">
+				Le premier rapport mensuel sera publié début novembre 2026, une fois deux mois de données
+				accumulées pour raconter une première variation. En attendant, chaque catégorie a sa page
+				de suivi.
+			</p>
+		) : (
+			<p class="lede">Dernier indice publié pour chaque catégorie du réseau.</p>
+		)
+	}
 
-	<ul>
-		{
-			network.map((site) => (
-				<li>
-					<a href={`/indices/${site.id}/`}>Indice {site.metricLabel} — {site.category}</a>
-				</li>
-			))
-		}
-	</ul>
+	<table>
+		<thead>
+			<tr>
+				<th>Catégorie</th>
+				<th>Métrique</th>
+				<th>Dernier indice</th>
+				<th>Variation</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map(({ site, latest }) => (
+					<tr>
+						<td><a href={`/indices/${site.id}/`}>{site.category}</a></td>
+						<td>{site.metricLabel}</td>
+						<td>
+							{latest ? (
+								<>{latest.indice.toFixed(2).replace('.', ',')} {site.metricLabel} <span class="text-muted">({moisLabel(latest.mois)})</span></>
+							) : (
+								'à venir'
+							)}
+						</td>
+						<td>{latest ? fmtVariation(latest.variation_mois_precedent) : '—'}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
 
 	<p>Voir aussi la <a href="/methodologie/">méthodologie</a> de calcul.</p>
+
+	<style>
+		.text-muted {
+			color: var(--muted);
+			font-size: 0.85em;
+		}
+	</style>
 </Base>
