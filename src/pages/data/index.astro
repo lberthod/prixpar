@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { network } from '../../data/network';
+---
+
+<Base
+	title="Données"
+	description="Exports CSV et JSON de chaque indice PrixPar, réutilisables librement sous condition d'attribution."
+	path="/data/"
+	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Données', href: '/data/' }]}
+>
+	<h1>Données</h1>
+	<p class="lede">
+		Les séries complètes de chaque indice sont publiées ici en CSV et JSON dès le premier
+		rapport, prévu début novembre 2026. Réutilisation libre sous condition d'attribution avec
+		lien vers <a href="/">prixpar.fr</a>, comme précisé sur la page <a href="/presse/">presse</a>.
+	</p>
+
+	<table>
+		<thead>
+			<tr>
+				<th>Catégorie</th>
+				<th>Métrique</th>
+				<th>CSV</th>
+				<th>JSON</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				network.map((site) => (
+					<tr>
+						<td><a href={`/indices/${site.id}/`}>{site.category}</a></td>
+						<td>{site.metricLabel}</td>
+						<td>à venir</td>
+						<td>à venir</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</Base>

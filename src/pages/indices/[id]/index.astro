@@ -13,6 +13,11 @@ const { site } = Astro.props;
 	title={`Indice ${site.metricLabel}`}
 	description={`Série temporelle de l'indice PrixPar ${site.metricLabel} — ${site.category}.`}
 	path={`/indices/${site.id}/`}
+	crumbs={[
+		{ label: 'Accueil', href: '/' },
+		{ label: 'Indices', href: '/indices/' },
+		{ label: `Indice ${site.metricLabel}`, href: `/indices/${site.id}/` },
+	]}
 >
 	<h1>Indice {site.metricLabel} — {site.category}</h1>
 	<p class="lede">

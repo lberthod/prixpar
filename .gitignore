@@ -3,6 +3,10 @@ dist/
 # generated types
 .astro/
 
+# données collectées par le cron quotidien (accumulées sur le VPS, pas versionnées)
+data/raw/
+data/indices/
+
 # dependencies
 node_modules/
 
