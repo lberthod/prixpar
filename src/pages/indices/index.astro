@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { network } from '../../data/network';
+---
+
+<Base
+	title="Indices"
+	description="Archive des indices mensuels PrixPar par catégorie : €/Wh, €/Wc, €/L, €/kW."
+	path="/indices/"
+>
+	<h1>Indices</h1>
+	<p class="lede">
+		Le premier rapport mensuel sera publié début novembre 2026, une fois deux mois de données
+		accumulées pour raconter une première variation. En attendant, chaque catégorie a sa page de
+		suivi.
+	</p>
+
+	<ul>
+		{
+			network.map((site) => (
+				<li>
+					<a href={`/indices/${site.id}/`}>Indice {site.metricLabel} — {site.category}</a>
+				</li>
+			))
+		}
+	</ul>
+
+	<p>Voir aussi la <a href="/methodologie/">méthodologie</a> de calcul.</p>
+</Base>

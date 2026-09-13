@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { network } from '../../data/network';
+---
+
+<Base
+	title="Le réseau"
+	description="Les quatre comparateurs du réseau PrixPar, un par catégorie de prix normalisé."
+	path="/reseau/"
+>
+	<h1>Le réseau</h1>
+	<p class="lede">
+		Quatre comparateurs, chacun dédié à une catégorie de produits et à sa métrique de prix
+		normalisé. PrixPar n'est pas un cinquième comparateur : il agrège leurs relevés pour publier
+		l'indice mensuel de chaque catégorie.
+	</p>
+
+	{
+		network.map((site) => (
+			<section class="site-block">
+				<h2>
+					<a href={site.url}>{site.name}</a> — <span class="metric">{site.metricLabel}</span>
+				</h2>
+				<p>{site.description}</p>
+				<p>
+					<a href={`/indices/${site.id}/`}>Voir l'indice {site.metricLabel}</a> ·{' '}
+					<a href={site.url}>Visiter {site.domain}</a>
+				</p>
+			</section>
+		))
+	}
+
+	<style>
+		.site-block {
+			border-top: 1px solid var(--line);
+			padding: 1.2rem 0;
+		}
+		.site-block h2 {
+			margin-top: 0;
+		}
+		.metric {
+			color: var(--accent);
+		}
+	</style>
+</Base>

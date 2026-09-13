@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { network } from '../../../data/network';
+
+export function getStaticPaths() {
+	return network.map((site) => ({ params: { id: site.id }, props: { site } }));
+}
+
+const { site } = Astro.props;
+---
+
+<Base
+	title={`Indice ${site.metricLabel}`}
+	description={`Série temporelle de l'indice PrixPar ${site.metricLabel} — ${site.category}.`}
+	path={`/indices/${site.id}/`}
+>
+	<h1>Indice {site.metricLabel} — {site.category}</h1>
+	<p class="lede">
+		Aucune donnée publiée pour l'instant : la collecte des relevés quotidiens démarre avant le
+		premier rapport, prévu début novembre 2026. Cette page accueillera la série temporelle
+		complète, le graphique base 100 et les exports CSV / JSON une fois le premier indice calculé.
+	</p>
+	<p>
+		Voir le classement complet des produits sur <a href={site.url}>{site.name}</a> ou la{' '}
+		<a href="/methodologie/">méthodologie</a> de calcul de l'indice.
+	</p>
+</Base>

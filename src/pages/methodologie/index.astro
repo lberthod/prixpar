@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { network } from '../../data/network';
+---
+
+<Base
+	title="Méthodologie"
+	description="Comment l'indice PrixPar de chaque catégorie est calculé, mois après mois."
+	path="/methodologie/"
+>
+	<h1>Méthodologie</h1>
+	<p class="lede">
+		Cette page décrit la méthode de calcul commune à tous les indices PrixPar. Elle est stable
+		dans le temps : toute évolution de la méthode sera datée et expliquée ci-dessous.
+	</p>
+
+	<h2>Source des données</h2>
+	<p>
+		Chaque site du réseau expose un relevé public quotidien (<code>/data/snapshot.json</code>) de
+		son propre catalogue : prix, valeur unitaire (Wh, Wc, L ou kW), disponibilité et segment de
+		chaque produit suivi. PrixPar collecte ces quatre relevés une fois par jour et conserve
+		l'historique brut. Aucune donnée n'est collectée ailleurs que sur les sites du réseau.
+	</p>
+
+	<h2>Calcul de l'indice mensuel</h2>
+	<p>
+		<strong>Indice du mois = médiane du ratio prix / unité</strong> sur les produits disponibles au
+		moins 20 jours dans le mois. La médiane est utilisée plutôt que la moyenne car elle résiste
+		aux prix aberrants d'un jour et aux promotions ponctuelles ; le seuil de 20 jours élimine les
+		ruptures de stock passagères.
+	</p>
+
+	<h2>Segments</h2>
+	<p>
+		Le même calcul est appliqué à chaque segment déjà défini par le comparateur de la catégorie
+		(par exemple compression / thermoélectrique pour les glacières, ou 7 / 11 / 22 kW pour les
+		bornes de recharge). Le segment protège la comparabilité entre produits de nature différente.
+	</p>
+
+	<h2>Variations et extrêmes</h2>
+	<ul>
+		<li>Variation vs le mois précédent, et vs le même mois de l'année précédente dès qu'elle est disponible.</li>
+		<li>Produit au ratio le plus bas du mois, avec sa marque.</li>
+		<li>Écart entre le ratio minimum et maximum observés.</li>
+		<li>Nombre de produits suivis et taux de disponibilité moyen sur le mois.</li>
+	</ul>
+
+	<h2>Base 100</h2>
+	<p>
+		Chaque série est normalisée en base 100 au premier mois publié de sa catégorie, pour permettre
+		une lecture comparée entre catégories sur un même graphique.
+	</p>
+
+	<h2>Catégories suivies</h2>
+	<table>
+		<thead>
+			<tr>
+				<th>Catégorie</th>
+				<th>Métrique</th>
+				<th>Comparateur</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				network.map((site) => (
+					<tr>
+						<td>{site.category}</td>
+						<td>{site.metricLabel}</td>
+						<td><a href={site.url}>{site.name}</a></td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+
+	<h2>Limites déclarées</h2>
+	<p>
+		L'indice reflète les produits suivis par les comparateurs du réseau, pas l'ensemble du marché.
+		Les commentaires de lecture qui accompagnent chaque rapport mensuel sont rédigés à la main et
+		relus avant publication — aucun commentaire n'est publié automatiquement.
+	</p>
+</Base>

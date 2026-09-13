@@ -1,0 +1,34 @@
+# PrixPar
+
+> Observatoire des prix normalisés du réseau PrixPar. Chaque mois, PrixPar
+> publie l'indice de chaque catégorie (€/Wh, €/Wc, €/L, €/kW) calculé à partir
+> des relevés automatiques des comparateurs du réseau. PrixPar n'est pas un
+> comparateur de produits, n'a aucun lien affilié, et ne publie aucun
+> classement — uniquement des agrégats méthodologiques.
+
+Édité par Loïc Berthod. Voir /a-propos/ pour l'identité de l'éditeur et le
+financement, et /methodologie/ pour le détail du calcul de chaque indice.
+
+## Réseau
+
+- [PrixParWh](https://prixparwh.fr): comparateur de stations électriques
+  portables, métrique €/Wh.
+- [PrixParWatt](https://prixparwatt.fr): comparateur de panneaux et kits
+  solaires, métrique €/Wc.
+- [PrixParLitre](https://prixparlitre.fr): comparateur de réfrigérateurs et
+  glacières mobiles, métrique €/L.
+- [PrixParKw](https://prixparkw.fr): comparateur de bornes de recharge,
+  métrique €/kW.
+
+## Indices
+
+Aucun indice mensuel n'a encore été publié. Le premier rapport est prévu
+début novembre 2026. Cette section sera mise à jour à chaque publication
+mensuelle avec la dernière valeur de chaque indice et un lien vers sa page.
+
+## Pages
+
+- [Méthodologie](https://prixpar.fr/methodologie/): comment chaque indice
+  est calculé.
+- [Réseau](https://prixpar.fr/reseau/): présentation des quatre comparateurs.
+- [À propos](https://prixpar.fr/a-propos/): éditeur et financement.

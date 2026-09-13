@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { network } from '../data/network';
+---
+
+<Base
+	title="Accueil"
+	description="PrixPar publie chaque mois l'indice des prix normalisés (€/Wh, €/Wc, €/L, €/kW) calculé à partir des relevés automatiques des comparateurs du réseau."
+	path="/"
+>
+	<h1>L'observatoire des prix normalisés</h1>
+	<p class="lede">
+		Chaque mois, PrixPar publie l'indice de chaque catégorie — €/Wh, €/Wc, €/L, €/kW — calculé à
+		partir des relevés automatiques des sites du réseau. Ni un comparateur, ni un annuaire : un
+		observatoire.
+	</p>
+
+	<h2>Le réseau</h2>
+	<div class="grid">
+		{
+			network.map((site) => (
+				<article class="card">
+					<h3><a href={site.url}>{site.name}</a></h3>
+					<p class="metric">{site.metricLabel}</p>
+					<p>{site.description}</p>
+				</article>
+			))
+		}
+	</div>
+
+	<h2>Méthodologie en trois lignes</h2>
+	<p>
+		Chaque indice est la médiane du prix par unité sur les produits disponibles au moins 20 jours
+		dans le mois, calculée par segment, comparée au mois précédent et normalisée en base 100.
+		Détail complet sur la page <a href="/methodologie/">méthodologie</a>.
+	</p>
+
+	<style>
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1rem;
+			margin: 1rem 0;
+		}
+		.card {
+			border: 1px solid var(--line);
+			border-radius: 6px;
+			padding: 1rem 1.2rem;
+		}
+		.card h3 {
+			margin: 0 0 0.3rem;
+			font-size: 1.05rem;
+		}
+		.metric {
+			color: var(--accent);
+			font-weight: 600;
+			margin: 0 0 0.4rem;
+		}
+		@media (max-width: 600px) {
+			.grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</Base>
