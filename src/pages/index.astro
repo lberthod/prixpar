@@ -36,6 +36,13 @@ const publie = auMoinsUnIndice(network.map((s) => s.id));
 					<h3><a href={site.url}>{site.name}</a></h3>
 					<p class="metric">{site.metricLabel}</p>
 					<p>{site.description}</p>
+					{site.keyPages && (
+						<ul class="key-pages">
+							{site.keyPages.map((k) => (
+								<li><a href={k.url}>{k.label}</a></li>
+							))}
+						</ul>
+					)}
 				</article>
 			))
 		}
@@ -63,6 +70,11 @@ const publie = auMoinsUnIndice(network.map((s) => s.id));
 		.card h3 {
 			margin: 0 0 0.3rem;
 			font-size: 1.05rem;
+		}
+		.key-pages {
+			margin: 0.5rem 0 0;
+			padding-left: 1.1rem;
+			font-size: 0.9rem;
 		}
 		.metric {
 			color: var(--accent);

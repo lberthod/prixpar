@@ -7,6 +7,8 @@ export interface NetworkSite {
 	metricUnit: string;
 	category: string;
 	description: string;
+	/** Pages du site à mettre en avant depuis le hub (liens internes au réseau). */
+	keyPages?: { label: string; url: string }[];
 }
 
 export const network: NetworkSite[] = [
@@ -53,5 +55,11 @@ export const network: NetworkSite[] = [
 		category: 'Bornes de recharge',
 		description:
 			'Comparateur de bornes de recharge domestiques pour véhicules électriques (7, 11 et 22 kW), classées par prix au kW de puissance.',
+		keyPages: [
+			{ label: 'Temps de recharge par voiture électrique', url: 'https://prixparkw.fr/temps-de-charge/' },
+			{ label: 'SUV électriques qui rechargent le plus vite', url: 'https://prixparkw.fr/temps-de-charge/classement/suv/' },
+			{ label: 'Temps de recharge Renault Mégane E-Tech', url: 'https://prixparkw.fr/temps-de-charge/renault-megane-e-tech-ev60/' },
+			{ label: 'Wallbox Schneider 7 kW', url: 'https://prixparkw.fr/fiches/schneider-electric-wallbox-schneider-charge-7-4kw/' },
+		],
 	},
 ];
