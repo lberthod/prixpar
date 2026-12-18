@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { network } from '../data/network';
+import { CALENDRIER, auMoinsUnIndice } from '../lib/indices';
+
+const publie = auMoinsUnIndice(network.map((s) => s.id));
 ---
 
 <Base
-	title="Accueil"
+	title="Prix normalisés : indices €/Wh, €/Wc, €/L, €/kW"
 	description="PrixPar publie chaque mois l'indice des prix normalisés (€/Wh, €/Wc, €/L, €/kW) calculé à partir des relevés automatiques des comparateurs du réseau."
 	path="/"
 >
@@ -14,6 +17,16 @@ import { network } from '../data/network';
 		partir des relevés automatiques des sites du réseau. Ni un comparateur, ni un annuaire : un
 		observatoire.
 	</p>
+	{
+		!publie && (
+			<p>
+				<strong>Aucun indice n'est encore publié.</strong> La collecte quotidienne des relevés tourne
+				depuis le {CALENDRIER.debutCollecteQuotidienne} ; le premier indice portera sur{' '}
+				{CALENDRIER.premierMoisIndice} et sera publié {CALENDRIER.premierePublication}. Détail sur la
+				page <a href="/indices/">indices</a>.
+			</p>
+		)
+	}
 
 	<h2>Le réseau</h2>
 	<div class="grid">

@@ -1,19 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { network } from '../../data/network';
+import { readIndiceSeries, CALENDRIER } from '../../lib/indices';
+
+const rows = network.map((site) => ({ site, publie: readIndiceSeries(site.id).length > 0 }));
+const aucun = rows.every((r) => !r.publie);
 ---
 
 <Base
-	title="Données"
+	title="Données ouvertes : exports CSV et JSON des indices"
 	description="Exports CSV et JSON de chaque indice PrixPar, réutilisables librement sous condition d'attribution."
 	path="/data/"
 	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Données', href: '/data/' }]}
 >
 	<h1>Données</h1>
 	<p class="lede">
-		Les séries complètes de chaque indice sont publiées ici en CSV et JSON dès le premier
-		rapport, prévu début novembre 2026. Réutilisation libre sous condition d'attribution avec
-		lien vers <a href="/">prixpar.fr</a>, comme précisé sur la page <a href="/presse/">presse</a>.
+		La série complète de chaque indice est publiée ici en CSV et JSON, mise à jour à chaque
+		nouveau mois calculé.{aucun && <> Aucun indice n'est encore publié : le premier, sur{' '}
+		{CALENDRIER.premierMoisIndice}, est attendu {CALENDRIER.premierePublication}.</>} Réutilisation
+		libre sous condition d'attribution avec lien vers <a href="/">prixpar.fr</a>, comme précisé sur
+		la page <a href="/presse/">presse</a>.
 	</p>
 
 	<table>
@@ -27,12 +33,12 @@ import { network } from '../../data/network';
 		</thead>
 		<tbody>
 			{
-				network.map((site) => (
+				rows.map(({ site, publie }) => (
 					<tr>
 						<td><a href={`/indices/${site.id}/`}>{site.category}</a></td>
 						<td>{site.metricLabel}</td>
-						<td>à venir</td>
-						<td>à venir</td>
+						<td>{publie ? <a href={`/data/${site.id}.csv`}>{site.id}.csv</a> : 'à venir'}</td>
+						<td>{publie ? <a href={`/data/${site.id}.json`}>{site.id}.json</a> : 'à venir'}</td>
 					</tr>
 				))
 			}

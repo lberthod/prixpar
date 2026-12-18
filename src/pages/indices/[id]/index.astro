@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { network } from '../../../data/network';
-import { readIndiceSeries, moisLabel } from '../../../lib/indices';
+import { readIndiceSeries, moisLabel, CALENDRIER } from '../../../lib/indices';
 
 export function getStaticPaths() {
 	return network.map((site) => ({ params: { id: site.id }, props: { site } }));
@@ -14,6 +14,10 @@ const historique = [...series].reverse();
 
 function fmtRatio(v: number): string {
 	return `${v.toFixed(2).replace('.', ',')} ${site.metricLabel}`;
+}
+
+function fmtBase100(v: number): string {
+	return v.toFixed(1).replace('.', ',');
 }
 
 function fmtVariation(v: number | null): string {
@@ -38,7 +42,7 @@ const datasetSchema = latest
 ---
 
 <Base
-	title={`Indice ${site.metricLabel}`}
+	title={`Indice ${site.metricLabel} : ${site.category}`}
 	description={`Série temporelle de l'indice PrixPar ${site.metricLabel} — ${site.category}.`}
 	path={`/indices/${site.id}/`}
 	crumbs={[
@@ -54,10 +58,10 @@ const datasetSchema = latest
 		!latest ? (
 			<>
 				<p class="lede">
-					Aucune donnée publiée pour l'instant : la collecte des relevés quotidiens démarre avant
-					le premier rapport, prévu début novembre 2026. Cette page accueillera la série
-					temporelle complète, le graphique base 100 et les exports CSV / JSON une fois le
-					premier indice calculé.
+					Aucun indice publié pour l'instant. Les relevés quotidiens de {site.name} sont collectés
+					depuis le {CALENDRIER.debutCollecteQuotidienne} ; le premier indice portera sur{' '}
+					{CALENDRIER.premierMoisIndice} et sera publié {CALENDRIER.premierePublication}. Cette page
+					affichera alors la série mensuelle (en valeur et en base 100) et les exports CSV / JSON.
 				</p>
 				<p>
 					Voir le classement complet des produits sur <a href={site.url}>{site.name}</a> ou la{' '}
@@ -68,9 +72,9 @@ const datasetSchema = latest
 			<>
 				<p class="lede">
 					{moisLabel(latest.mois)} : indice à <strong>{fmtRatio(latest.indice)}</strong>{' '}
-					(base 100 : {latest.base_100}), variation vs mois précédent {fmtVariation(latest.variation_mois_precedent)}{' '}
-					{latest.variation_annee_precedente !== null && <>et vs {moisLabel(latest.mois).split(' ')[0]} de l'année précédente {fmtVariation(latest.variation_annee_precedente)}</>}
-					. Calculé sur {latest.nb_produits_eligibles} produit{latest.nb_produits_eligibles > 1 ? 's' : ''} disponible{latest.nb_produits_eligibles > 1 ? 's' : ''} au moins 20 jours dans le mois,
+					(base 100 : {fmtBase100(latest.base_100)}),{' '}
+					{latest.variation_mois_precedent !== null ? <>variation vs mois précédent {fmtVariation(latest.variation_mois_precedent)}</> : <>premier mois publié, pas encore de variation</>}
+					{latest.variation_annee_precedente !== null && <> et vs {moisLabel(latest.mois).split(' ')[0]} de l'année précédente {fmtVariation(latest.variation_annee_precedente)}</>}. Calculé sur {latest.nb_produits_eligibles} produit{latest.nb_produits_eligibles > 1 ? 's' : ''} disponible{latest.nb_produits_eligibles > 1 ? 's' : ''} au moins 20 jours dans le mois,
 					sur {latest.nb_produits_suivis} suivis au total
 					{latest.taux_disponibilite_moyen !== null && <> (taux de disponibilité moyen : {Math.round(latest.taux_disponibilite_moyen * 100)} %)</>}.
 				</p>
@@ -118,7 +122,7 @@ const datasetSchema = latest
 							<tr>
 								<td>{moisLabel(m.mois)}</td>
 								<td>{fmtRatio(m.indice)}</td>
-								<td>{m.base_100}</td>
+								<td>{fmtBase100(m.base_100)}</td>
 								<td>{fmtVariation(m.variation_mois_precedent)}</td>
 							</tr>
 						))}

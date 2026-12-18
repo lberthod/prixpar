@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { network } from '../../data/network';
-import { readIndiceSeries, moisLabel } from '../../lib/indices';
+import { readIndiceSeries, moisLabel, CALENDRIER } from '../../lib/indices';
 
 const rows = network.map((site) => {
 	const series = readIndiceSeries(site.id);
@@ -19,7 +19,7 @@ function fmtVariation(v: number | null): string {
 ---
 
 <Base
-	title="Indices"
+	title="Indices mensuels des prix normalisés par catégorie"
 	description="Archive des indices mensuels PrixPar par catégorie : €/Wh, €/Wc, €/L, €/kW."
 	path="/indices/"
 	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Indices', href: '/indices/' }]}
@@ -28,9 +28,12 @@ function fmtVariation(v: number | null): string {
 	{
 		aucuneDonnee ? (
 			<p class="lede">
-				Le premier rapport mensuel sera publié début novembre 2026, une fois deux mois de données
-				accumulées pour raconter une première variation. En attendant, chaque catégorie a sa page
-				de suivi.
+				Aucun indice n'est encore publié. Un indice mensuel ne retient que les produits disponibles
+				au moins 20 jours dans le mois ; la collecte quotidienne ayant démarré le{' '}
+				{CALENDRIER.debutCollecteQuotidienne}, décembre 2026 ne peut pas atteindre ce seuil. Le premier
+				indice portera donc sur {CALENDRIER.premierMoisIndice} et sera publié{' '}
+				{CALENDRIER.premierePublication} ; la première variation d'un mois sur l'autre suivra{' '}
+				{CALENDRIER.premiereVariation}. En attendant, chaque catégorie a sa page de suivi.
 			</p>
 		) : (
 			<p class="lede">Dernier indice publié pour chaque catégorie du réseau.</p>

@@ -1,25 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { network } from '../../data/network';
+import { CALENDRIER, auMoinsUnIndice } from '../../lib/indices';
+
+const publie = auMoinsUnIndice(network.map((s) => s.id));
 ---
 
 <Base
-	title="Presse"
-	description="Kit presse PrixPar : chiffres du mois, graphiques, règles de reprise, contact."
+	title="Espace presse : kit média, chiffres et graphiques"
+	description="Presse PrixPar : règles de reprise des indices mensuels de prix normalisés, exports de données, contact."
 	path="/presse/"
 	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Presse', href: '/presse/' }]}
 >
 	<h1>Presse</h1>
 	<p class="lede">
-		PrixPar publie un communiqué de 150 mots le 2 de chaque mois avec le chiffre principal, un
-		graphique et une citation de l'éditeur. Le kit presse complet sera disponible ici à partir du
-		premier rapport, prévu début novembre 2026.
+		Les chiffres de chaque indice mensuel sont citables librement, avec les règles de reprise
+		ci-dessous.{publie && <> Les derniers indices publiés sont sur la page <a href="/indices/">indices</a>.</>}
+		{!publie && <> Aucun indice n'est encore publié : le premier, sur{' '}
+		{CALENDRIER.premierMoisIndice}, est attendu {CALENDRIER.premierePublication}.</>}
 	</p>
 
 	<h2>Règles de reprise</h2>
 	<ul>
 		<li>Attribution à « PrixPar » avec lien vers <a href="/">prixpar.fr</a>.</li>
-		<li>Les chiffres et graphiques sont réutilisables librement sous cette condition d'attribution.</li>
-		<li>Les données brutes de chaque indice sont publiées en CSV et JSON sur <a href="/data/">/data/</a>.</li>
+		<li>Les chiffres et tableaux sont réutilisables librement sous cette condition d'attribution.</li>
+		<li>La série de chaque indice est publiée en CSV et JSON sur <a href="/data/">/data/</a> dès son premier mois calculé.</li>
 	</ul>
 
 	<h2>Contact</h2>

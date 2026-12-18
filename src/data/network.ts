@@ -30,7 +30,7 @@ export const network: NetworkSite[] = [
 		metricUnit: 'Wc',
 		category: 'Panneaux et kits solaires',
 		description:
-			'Comparateur de panneaux et kits solaires classés par prix au watt-crête installé.',
+			'Comparateur de kits solaires de balcon prêts à brancher, classés par prix au watt-crête (€/Wc).',
 	},
 	{
 		id: 'litre',
@@ -41,7 +41,7 @@ export const network: NetworkSite[] = [
 		metricUnit: 'L',
 		category: 'Réfrigérateurs et glacières mobiles',
 		description:
-			'Comparateur de réfrigérateurs et glacières mobiles classés par prix au litre de contenance.',
+			'Comparateur de glacières électriques et frigos portables à compression, classés par prix au litre de contenance.',
 	},
 	{
 		id: 'kw',
@@ -52,6 +52,6 @@ export const network: NetworkSite[] = [
 		metricUnit: 'kW',
 		category: 'Bornes de recharge',
 		description:
-			'Comparateur de bornes de recharge pour véhicules électriques classées par prix au kW de puissance.',
+			'Comparateur de bornes de recharge domestiques pour véhicules électriques (7, 11 et 22 kW), classées par prix au kW de puissance.',
 	},
 ];

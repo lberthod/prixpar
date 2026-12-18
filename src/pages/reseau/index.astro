@@ -1,10 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { network } from '../../data/network';
+import { readDernierReleve, dateLabel } from '../../lib/indices';
+
+const releves = Object.fromEntries(network.map((s) => [s.id, readDernierReleve(s.id)]));
 ---
 
 <Base
-	title="Le réseau"
+	title="Le réseau PrixPar : 4 comparateurs de prix"
 	description="Les quatre comparateurs du réseau PrixPar, un par catégorie de prix normalisé."
 	path="/reseau/"
 	crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Réseau', href: '/reseau/' }]}
@@ -23,6 +26,15 @@ import { network } from '../../data/network';
 					<a href={site.url}>{site.name}</a> — <span class="metric">{site.metricLabel}</span>
 				</h2>
 				<p>{site.description}</p>
+				{releves[site.id] && (
+					<p class="releve">
+						{releves[site.id]!.nbProduits} modèles au dernier relevé collecté par PrixPar, le{' '}
+						{dateLabel(releves[site.id]!.date)}
+						{releves[site.id]!.prixMisAJourLe && (releves[site.id]!.prixPlusAncienLe
+							? <> (prix relevés par {site.name} entre le {dateLabel(releves[site.id]!.prixPlusAncienLe!)} et le {dateLabel(releves[site.id]!.prixMisAJourLe!)})</>
+							: <> (prix vérifiés par {site.name} le {dateLabel(releves[site.id]!.prixMisAJourLe!)})</>)}.
+					</p>
+				)}
 				<p>
 					<a href={`/indices/${site.id}/`}>Voir l'indice {site.metricLabel}</a> ·{' '}
 					<a href={site.url}>Visiter {site.domain}</a>
@@ -41,6 +53,10 @@ import { network } from '../../data/network';
 		}
 		.metric {
 			color: var(--accent);
+		}
+		.releve {
+			color: var(--muted);
+			font-size: 0.9rem;
 		}
 	</style>
 </Base>
